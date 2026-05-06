@@ -1,0 +1,16 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/generated/prisma
+dist/
+
+# runtime and debug artifacts
+uploads/
+*.log
+dump.txt
+out.json
+test_out*.txt
+prisma_*.txt
+tsc_*.txt
+src_error.log
