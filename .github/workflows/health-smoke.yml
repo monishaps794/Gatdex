@@ -1,0 +1,39 @@
+name: Health Smoke
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: API Health Smoke
+    runs-on: ubuntu-latest
+    env:
+      HEALTH_BASE_URL: ${{ vars.HEALTH_BASE_URL }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm install --no-fund --no-audit
+
+      - name: Run health smoke
+        if: ${{ env.HEALTH_BASE_URL != '' }}
+        env:
+          HEALTH_TIMEOUT_MS: "8000"
+        continue-on-error: ${{ github.event_name == 'schedule' }}
+        run: npm run ops:health-smoke
