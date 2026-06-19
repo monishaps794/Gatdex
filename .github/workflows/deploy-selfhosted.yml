@@ -33,7 +33,7 @@ jobs:
           test -n "$DEPLOY_PATH" || (echo "DEPLOY_PATH is missing" && exit 1)
 
       - name: Remote deploy via SSH
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ env.DEPLOY_HOST }}
           username: ${{ env.DEPLOY_USER }}
